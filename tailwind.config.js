@@ -1,9 +1,10 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["resources/views/index.blade.php"],
+  content: ["./resources/views/**/*.blade.php", "./resources/js/**/*.js"],
   theme: {
-    extend: {},
+    extend: {
+      colors: { brand: { DEFAULT: "#ca8a04", dark: "#a16207" } },
+    },
   },
   plugins: [],
 }
-

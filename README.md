@@ -1,66 +1,59 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Stop, get & furnish: Furniture Store with Laravel and Tailwind CSS
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A furniture e-commerce storefront built with **Laravel 11**, **Blade** and **Tailwind CSS**. It is the full-stack version of the [static furniture website](https://github.com/Sadia-Sultana-Tithi/Furniture-E-commerce-Website-tailwindcss). Products now live in a database and pages are rendered by controllers and Blade templates.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Home page**: hero with an interactive category picker, editorial banners, *new arrivals*, a *featured product* and *on sale* products, all loaded from the database
+- **Shop** (`/shop`): category filter (chairs, tables, sofas, beds, desks) and product search (`?q=`)
+- **Product pages** (`/products/{slug}`): large image, regular and sale price, basket and buy buttons, and related products from the same category
+- **About** page and a newsletter sign-up form
+- Responsive layout (Tailwind `sm:`, `md:` and `lg:` breakpoints) with a shared Blade layout and a reusable product-card partial
+- Feature tests for every page, using an in-memory SQLite database
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Architecture
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Layer | Files |
+|---|---|
+| Routes | `routes/web.php`: `/`, `/shop`, `/products/{product:slug}`, `/about` |
+| Controllers | `HomeController` (single-action), `ProductController` (`index` with validated filters, `show` with route-model binding) |
+| Model | `Product` (slug route key, `onSale()` scope, `currentPrice()` helper) |
+| Database | `create_products_table` migration, `ProductFactory`, `ProductSeeder` (9 catalogue items) |
+| Views | `layouts/app`, `partials/product-card`, `home`, `products/index`, `products/show`, `about` |
+| Front end | Tailwind CSS (custom `brand` colour) and a small JavaScript module, both bundled with Vite |
+| Tests | `tests/Feature/StorefrontTest.php` |
 
-## Learning Laravel
+## Getting started
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Requirements: PHP 8.2+, Composer and Node.js 18+.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+```bash
+git clone https://github.com/IsrakaJahir/Furniture-E-commerce-Website-tailwindcss-with-Laravel.git
+cd Furniture-E-commerce-Website-tailwindcss-with-Laravel
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+composer install
+cp .env.example .env
+php artisan key:generate
 
-## Laravel Sponsors
+touch database/database.sqlite      # SQLite is the default database
+php artisan migrate --seed          # creates the products table and loads the catalogue
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+npm install
+npm run build                       # or: npm run dev  (hot reload)
 
-### Premium Partners
+php artisan serve                   # http://localhost:8000
+```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+To use MySQL instead, set `DB_CONNECTION=mysql` and the `DB_*` values in `.env`.
 
-## Contributing
+### Tests
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan test
+```
 
-## Code of Conduct
+The tests cover the home page sections, the category filter, search, sale prices on product pages, the 404 page for unknown products and the redirect from the old `/index` URL.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Team
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Developed by [Israka Jahir](https://github.com/IsrakaJahir) and [Sadia Sultana](https://github.com/Sadia-Sultana-Tithi).
